@@ -39,10 +39,15 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
                                 "/api/auth/**",
-                                "/api/properties/search/**",
-                                "/api/properties/{id}",
+                                "/api/properties/**",
                                 "/api/reviews/property/{propertyId}",
+                                "/api/ai/itinerary",
                                 "/swagger-ui/**",
                                 "/api-docs/**",
                                 "/v3/api-docs/**"

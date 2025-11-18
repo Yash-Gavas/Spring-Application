@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingHub - AI-Powered Travel Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🌍 BookingHub</h1>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home">Home</a>
+                <a href="#properties">Properties</a>
+                <a href="#itinerary">AI Planner</a>
+                <a href="#recommendations">For You</a>
+                <a href="#" id="authLink">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Discover Your Perfect Stay with AI</h1>
+            <p>AI-powered trip planning, eco-friendly properties, and personalized recommendations</p>
+            
+            <div class="search-box">
+                <input type="text" id="searchDestination" placeholder="Where are you going?" />
+                <input type="date" id="checkIn" />
+                <input type="date" id="checkOut" />
+                <input type="number" id="guests" placeholder="Guests" min="1" value="1" />
+                <button onclick="searchProperties()" class="btn btn-primary">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="properties" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available Properties</h2>
+                <div class="filter-options">
+                    <label>
+                        <input type="checkbox" id="sustainableFilter" onchange="filterProperties()">
+                        Eco-Friendly Only
+                    </label>
+                </div>
+            </div>
+            <div id="propertiesList" class="properties-grid"></div>
+        </div>
+    </section>
+
+    <section id="itinerary" class="section bg-light">
+        <div class="container">
+            <h2>🤖 AI Trip Planner</h2>
+            <p class="subtitle">Let AI plan your perfect trip</p>
+            
+            <div class="itinerary-form">
+                <div class="form-row">
+                    <input type="text" id="itineraryDestination" placeholder="Destination (e.g., Rome)" />
+                    <input type="number" id="itineraryDays" placeholder="Days" min="1" max="30" value="5" />
+                    <select id="itineraryBudget">
+                        <option value="budget-friendly">Budget-Friendly</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <textarea id="itineraryPrompt" placeholder="Additional preferences (optional)..."></textarea>
+                <button onclick="generateItinerary()" class="btn btn-primary">Generate Itinerary</button>
+            </div>
+            
+            <div id="itineraryResult" class="itinerary-result" style="display: none;">
+                <h3>Your Personalized Itinerary</h3>
+                <div id="itineraryContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recommendations" class="section">
+        <div class="container">
+            <h2>✨ Recommended For You</h2>
+            <p class="subtitle">Based on your preferences and behavior</p>
+            <div id="recommendationsList" class="properties-grid"></div>
+        </div>
+    </section>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Login</h2>
+            <form id="authForm">
+                <input type="email" id="email" placeholder="Email" required />
+                <input type="password" id="password" placeholder="Password" required />
+                <div id="registerFields" style="display: none;">
+                    <input type="text" id="firstName" placeholder="First Name" />
+                    <input type="text" id="lastName" placeholder="Last Name" />
+                    <input type="tel" id="phoneNumber" placeholder="Phone Number" />
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <p class="toggle-auth">
+                    <a href="#" id="toggleAuth"></a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 BookingHub. AI-Powered Travel Platform with Sustainability Focus.</p>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

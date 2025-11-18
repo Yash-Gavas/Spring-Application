@@ -84,6 +84,18 @@ public class Property {
     
     private Integer totalReviews = 0;
     
+    private Double sustainabilityScore = 0.0;
+    
+    private Boolean hasSolarPanels = false;
+    
+    private Boolean hasWaterRecycling = false;
+    
+    private Boolean hasEnergyEfficientAppliances = false;
+    
+    private Boolean hasWasteRecycling = false;
+    
+    private String sustainabilityCertification;
+    
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
     

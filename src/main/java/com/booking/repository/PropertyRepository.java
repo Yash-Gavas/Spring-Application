@@ -31,4 +31,9 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
     );
     
     List<Property> findByAvailableTrue();
+    
+    List<Property> findByCity(String city);
+    
+    @Query("SELECT p FROM Property p WHERE p.sustainabilityScore >= :minScore AND p.available = true")
+    List<Property> findBySustainabilityScoreGreaterThanEqual(@Param("minScore") Double minScore);
 }
